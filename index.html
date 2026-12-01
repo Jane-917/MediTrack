@@ -2,12 +2,17 @@
   <article class="panel">
     <div class="eyebrow">DAILY MEDICATION</div>
     <h1>今日用藥打卡清單</h1>
-    <p class="muted">以下為靜態展示資料，非個人用藥建議。</p>
-    <div class="progress-box"><strong>今日進度：1 / 3</strong><progress value="1" max="3"></progress></div>
-    <div class="demo-med"><div><strong>示範藥物 A</strong><p>08:00 · 依醫囑</p></div><span class="done">已打卡</span></div>
-    <div class="demo-med"><div><strong>示範藥物 B</strong><p>12:00 · 依醫囑</p></div><button disabled class="demo-button">待打卡</button></div>
-    <div class="demo-med"><div><strong>示範藥物 C</strong><p>20:00 · 依醫囑</p></div><button disabled class="demo-button">待打卡</button></div>
-    <p class="muted">展示按鈕暫不操作；實際紀錄請使用「用藥」與下方個人總覽。</p>
+    <p class="muted">每個服用時段計為一劑，請依醫囑設定。</p>
+    <div class="progress-box"><strong id="med-progress-text" aria-live="polite">已完成 0 / 0 劑，0%</strong><progress id="med-progress" aria-label="今日服藥完成率" value="0" max="100"></progress></div>
+    <form id="quick-med-form" class="search-form">
+      <label for="quick-name">藥物名稱</label><input id="quick-name" name="name" required maxlength="100" placeholder="輸入藥物名稱">
+      <label for="quick-dose">劑量</label><input id="quick-dose" name="dose" required maxlength="100" placeholder="例如 500mg">
+      <label for="quick-period">服用時段</label><select id="quick-period" name="period" required><option value="08:00">早</option><option value="12:00">中</option><option value="18:00">晚</option><option value="22:00">睡前</option></select>
+      <p class="muted">時段對應預設 08:00、12:00、18:00、22:00，可在「用藥」頁編輯時間；並非醫療建議。</p>
+      <button type="submit" class="quick-add">＋ 新增藥物</button>
+    </form>
+    <p id="med-feedback" role="status" aria-live="polite"></p>
+    <div id="quick-med-list" aria-label="今日用藥"></div>
   </article>
   <article class="panel">
     <div class="eyebrow">OPENFDA · DRUG LABEL</div>
@@ -27,4 +32,12 @@
     </section>
     <aside class="notice">僅展示第一筆美國藥品標示，並非安全判定或台灣核准仿單。摘要可能省略重要資訊，請核對實際產品及完整標示，並諮詢醫師或藥師。查詢名稱會傳送至 OpenFDA，請勿輸入個人資料。</aside>
   </article>
-</section><section id="app" aria-label="個人健康紀錄"></section></main><footer>課程展示用途，非醫療診斷或處方工具。提醒僅於網頁開啟時運作。</footer><script type="module" src="./js/app.js"></script></body></html>
+</section>
+<section id="history-panel" class="panel history-panel">
+  <div class="eyebrow">MEDICATION ADHERENCE</div><h2>近 7 日服藥達成率統計</h2>
+  <p class="muted">今天使用實際打卡資料；缺少紀錄的前六天以示範資料呈現，不寫入真實歷史。</p>
+  <div class="chart-legend"><span><i class="legend-real"></i>實際紀錄</span><span><i class="legend-demo"></i>模擬資料</span></div>
+  <div id="chart-wrap" class="chart-wrap"><canvas id="med-history-chart" role="img" aria-label="最近七天服藥達成率長條圖"></canvas></div>
+  <p id="chart-fallback" class="muted" hidden>圖表元件無法載入，以下仍可查看完整數字。</p>
+  <div id="history-values" class="history-values" aria-label="七日統計數值"></div>
+</section><section id="app" aria-label="個人健康紀錄"></section></main><footer>課程展示用途，非醫療診斷或處方工具。提醒僅於網頁開啟時運作。</footer><script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script><script type="module" src="./js/app.js"></script></body></html>
