@@ -1,1 +1,30 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#087f75"><title>MediTrack</title><link rel="manifest" href="./manifest.json"><link rel="icon" href="./assets/icon.svg"><link rel="stylesheet" href="./css/style.css"></head><body><header><strong>✚ MediTrack</strong><span>智慧健康管理</span></header><nav aria-label="主要導覽"><a href="#dashboard">總覽</a><a href="#medication">用藥</a><a href="#symptoms">症狀</a><a href="#statistics">統計</a><a href="#settings">設定</a></nav><main id="app"></main><footer>課程展示用途，非醫療診斷或處方工具。提醒僅於網頁開啟時運作。</footer><script type="module" src="./js/app.js"></script></body></html>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0284C7"><title>MediTrack</title><link rel="manifest" href="./manifest.json"><link rel="icon" href="./assets/icon.svg"><link rel="stylesheet" href="./css/style.css"></head><body><header><strong>✚ MediTrack</strong><span>智慧健康管理</span></header><nav aria-label="主要導覽"><a href="#dashboard">總覽</a><a href="#medication">用藥</a><a href="#symptoms">症狀</a><a href="#statistics">統計</a><a href="#settings">設定</a></nav><main><section id="home" class="home-grid" aria-label="健康總覽">
+  <article class="panel">
+    <div class="eyebrow">DAILY MEDICATION</div>
+    <h1>今日用藥打卡清單</h1>
+    <p class="muted">以下為靜態展示資料，非個人用藥建議。</p>
+    <div class="progress-box"><strong>今日進度：1 / 3</strong><progress value="1" max="3"></progress></div>
+    <div class="demo-med"><div><strong>示範藥物 A</strong><p>08:00 · 依醫囑</p></div><span class="done">已打卡</span></div>
+    <div class="demo-med"><div><strong>示範藥物 B</strong><p>12:00 · 依醫囑</p></div><button disabled class="demo-button">待打卡</button></div>
+    <div class="demo-med"><div><strong>示範藥物 C</strong><p>20:00 · 依醫囑</p></div><button disabled class="demo-button">待打卡</button></div>
+    <p class="muted">展示按鈕暫不操作；實際紀錄請使用「用藥」與下方個人總覽。</p>
+  </article>
+  <article class="panel">
+    <div class="eyebrow">OPENFDA · DRUG LABEL</div>
+    <h2>OpenFDA 藥品安全查詢</h2>
+    <p class="muted">輸入英文商品名，查詢美國藥品標示資料。</p>
+    <form id="fda-form" class="search-form">
+      <label for="drug-name">藥品英文名稱</label>
+      <div class="search-row"><input id="drug-name" name="drug" placeholder="例如 Tylenol 或 Aspirin" required maxlength="100" autocomplete="off"><button id="fda-submit" type="submit">查詢</button></div>
+    </form>
+    <p id="fda-status" role="status" aria-live="polite">輸入名稱後即可查詢。</p>
+    <section id="fda-result" class="result-card" hidden aria-label="藥品查詢結果">
+      <h3 id="fda-brand"></h3><p id="fda-product" class="muted"></p>
+      <h4>適應症（Indications and usage）</h4><p id="fda-indications" class="label-text"></p>
+      <h4>警語（Warnings）</h4><p id="fda-warnings" class="label-text"></p>
+      <details><summary>展開完整欄位與其他重要警示</summary><h4>完整適應症</h4><p id="fda-full-indications" class="label-text"></p><h4>完整警語</h4><p id="fda-full-warnings" class="label-text"></p><h4>黑框警語／禁忌（若有）</h4><p id="fda-extra" class="label-text"></p></details>
+      <a id="fda-source" target="_blank" rel="noopener noreferrer">查看 OpenFDA 原始 JSON</a>
+    </section>
+    <aside class="notice">僅展示第一筆美國藥品標示，並非安全判定或台灣核准仿單。摘要可能省略重要資訊，請核對實際產品及完整標示，並諮詢醫師或藥師。查詢名稱會傳送至 OpenFDA，請勿輸入個人資料。</aside>
+  </article>
+</section><section id="app" aria-label="個人健康紀錄"></section></main><footer>課程展示用途，非醫療診斷或處方工具。提醒僅於網頁開啟時運作。</footer><script type="module" src="./js/app.js"></script></body></html>
