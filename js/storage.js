@@ -1,0 +1,1 @@
+const KEY='meditrack-v1';export const empty=()=>({medications:[],logs:[],symptoms:[]});export function load(){try{const raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):empty()}catch{alert('讀取資料失敗，請檢查瀏覽器設定');return empty()}}export function save(data){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch{alert('儲存失敗，請檢查瀏覽器空間與權限');return false}}

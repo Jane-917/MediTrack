@@ -1,0 +1,1 @@
+export function settings(){return '<h1>設定與隱私</h1><div class="card"><h2>資料備份</h2><p>資料僅存在目前瀏覽器，未加密，也不會跨裝置同步。備份檔含健康資訊，請妥善保存。</p><button data-action="export">匯出 JSON</button><button class="danger" data-action="clear">清除全部資料</button></div><div class="card"><h2>提醒與安裝</h2><p>可在瀏覽器選單選擇加入主畫面。提醒僅在網頁開啟時檢查，不保證背景準時通知。請另設手機鬧鐘。</p></div>'}
